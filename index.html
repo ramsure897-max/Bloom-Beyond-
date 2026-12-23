@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom & Beyond — Floral Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FFF9F5; color: #3A2E2B; }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+    .page-section { display: none; }
+    .page-section.active { display: block; animation: fadeIn 0.28s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Top Social Strip (No Admin Link) -->
+  <div class="bg-stone-900 text-stone-200 text-xs py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div id="top-social-links" class="flex items-center gap-4"></div>
+      <div id="top-phone" class="text-stone-300"></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#FFF9F5]/95 backdrop-blur border-b border-rose-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <button onclick="showPage('home')" class="flex items-center gap-2.5 text-left">
+        <img id="nav-logo-img" src="" alt="Logo" class="h-10 w-10 rounded-full object-cover hidden border border-rose-200">
+        <span id="nav-brand-name" class="serif text-2xl font-bold text-rose-700 tracking-wide">Bloom & Beyond</span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <button onclick="showPage('home')" class="nav-btn hover:text-rose-600 transition" data-page="home">Home</button>
+        <button onclick="showPage('about')" class="nav-btn hover:text-rose-600 transition" data-page="about">About Us</button>
+        <button onclick="showPage('collections')" class="nav-btn hover:text-rose-600 transition" data-page="collections">Collections</button>
+        <button onclick="showPage('contact')" class="nav-btn hover:text-rose-600 transition" data-page="contact">Contact & Order</button>
+      </nav>
+
+      <button onclick="toggleCart(true)" class="bg-rose-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-rose-700 transition shadow-sm">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="md:hidden flex justify-around py-2 border-t border-rose-100 text-xs font-medium bg-white">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('collections')">Collections</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- HOME -->
+    <section id="page-home" class="page-section active">
+      <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <span id="hero-badge" class="inline-block bg-rose-100 text-rose-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">Fresh Floral Creations</span>
+          <h1 id="hero-title" class="text-5xl md:text-6xl font-bold leading-tight text-stone-800 mb-4"></h1>
+          <p id="hero-subtitle" class="text-stone-600 mb-6 text-base leading-relaxed"></p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="showPage('collections')" class="bg-rose-600 text-white px-6 py-3 rounded-full font-medium hover:bg-rose-700 transition">Shop Collections</button>
+            <button onclick="showPage('contact')" class="border border-stone-300 bg-white px-6 py-3 rounded-full font-medium hover:bg-rose-50 transition">Custom Order</button>
+          </div>
+        </div>
+        <div>
+          <img id="hero-img" src="" alt="Hero Bouquet" class="w-full h-[420px] object-cover rounded-3xl shadow-lg border-4 border-white bg-rose-50">
+        </div>
+      </div>
+
+      <div class="bg-white py-12 border-y border-rose-100">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="flex justify-between items-end mb-6">
+            <h2 class="text-3xl font-bold">Featured Bouquets</h2>
+            <button onclick="showPage('collections')" class="text-rose-600 text-sm font-medium hover:underline">View All →</button>
+          </div>
+          <div id="home-featured-grid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="page-about" class="page-section">
+      <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10 items-center">
+        <img id="about-img" src="" alt="About Studio" class="w-full h-[420px] object-cover rounded-3xl shadow-md bg-rose-50">
+        <div>
+          <h2 id="about-heading" class="text-4xl font-bold mb-4 text-rose-800">About Our Studio</h2>
+          <p id="about-text" class="text-stone-600 leading-relaxed whitespace-pre-line mb-6"></p>
+          <div class="grid grid-cols-2 gap-4 text-center">
+            <div class="bg-white p-4 rounded-2xl border border-rose-100">
+              <div id="stat-customers" class="serif text-3xl font-bold text-rose-600">500+</div>
+              <div class="text-xs text-stone-500">Happy Customers</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-rose-100">
+              <div id="stat-freshness" class="serif text-3xl font-bold text-rose-600">100%</div>
+              <div class="text-xs text-stone-500">Fresh Daily Blooms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section id="page-collections" class="page-section">
+      <div class="max-w-6xl mx-auto px-4 py-12">
+        <div class="text-center mb-10">
+          <h2 class="text-4xl font-bold mb-2">Our Collections</h2>
+          <p class="text-stone-500">Freshly arranged bouquets, boxes & floral hampers</p>
+        </div>
+        <div id="collections-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT & ORDER -->
+    <section id="page-contact" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-3xl shadow-sm border border-rose-100 p-6 md:p-10">
+          <h2 class="text-4xl font-bold mb-2 text-center">Contact & Order Inquiry</h2>
+          <p class="text-center text-stone-500 text-sm mb-8">Fill the form below to confirm your bouquet order or custom request.</p>
+
+          <form id="order-form" class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-semibold text-stone-600">Full Name *</label>
+              <input required id="cust-name" type="text" placeholder="Your name" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-rose-400">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-stone-600">Phone / WhatsApp *</label>
+              <input required id="cust-phone" type="tel" placeholder="+91 98765 43210" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-rose-400">
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-xs font-semibold text-stone-600">Delivery Address</label>
+              <input id="cust-address" type="text" placeholder="House no, Street, City" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-rose-400">
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-xs font-semibold text-stone-600">Order Details / Message</label>
+              <textarea id="cust-msg" rows="4" placeholder="Write your custom message or bouquet note..." class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-rose-400"></textarea>
+            </div>
+            <div class="md:col-span-2 text-center mt-2">
+              <button type="submit" class="bg-rose-600 text-white px-8 py-3 rounded-full font-medium hover:bg-rose-700 transition">Submit Order Inquiry</button>
+            </div>
+          </form>
+          <p id="form-success" class="hidden text-center text-emerald-600 font-medium mt-4">Thank you! Your inquiry has been submitted.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl flex flex-col">
+      <div class="p-4 border-b flex justify-between items-center">
+        <h3 class="serif text-2xl font-bold">Your Cart</h3>
+        <button onclick="toggleCart(false)" class="text-stone-500 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="cart-items" class="flex-grow overflow-y-auto p-4 space-y-3"></div>
+      <div class="p-4 border-t bg-rose-50/50">
+        <div class="flex justify-between font-semibold text-lg mb-3">
+          <span>Total:</span>
+          <span>₹<span id="cart-total">0</span></span>
+        </div>
+        <button onclick="checkoutFromCart()" class="w-full bg-rose-600 text-white py-2.5 rounded-full font-medium hover:bg-rose-700">Proceed to Order Form</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER WITH SOCIAL LINKS & MAP -->
+  <footer class="bg-stone-900 text-stone-300 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 id="footer-brand" class="serif text-3xl font-bold text-white mb-2"></h3>
+        <p id="footer-tagline" class="text-sm text-stone-400 mb-4"></p>
+        <p class="text-sm mb-1"><strong>Phone:</strong> <span id="footer-phone"></span></p>
+        <p class="text-sm mb-1"><strong>Email:</strong> <span id="footer-email"></span></p>
+        <p class="text-sm mb-4"><strong>Address:</strong> <span id="footer-address"></span></p>
+        <div id="footer-social-links" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-stone-400">
+          <li><button onclick="showPage('home')" class="hover:text-white">Home</button></li>
+          <li><button onclick="showPage('about')" class="hover:text-white">About Us</button></li>
+          <li><button onclick="showPage('collections')" class="hover:text-white">Collections</button></li>
+          <li><button onclick="showPage('contact')" class="hover:text-white">Contact & Order</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3">Our Location</h4>
+        <div class="rounded-2xl overflow-hidden border border-stone-700 h-48 bg-stone-800">
+          <iframe id="footer-map" src="" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-stone-800 text-center py-4 text-xs text-stone-500">
+      © 2026 <span id="footer-copy"></span>. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const KEY = 'bloom_beyond_data_v3';
+    const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='100%25' height='100%25' fill='%23ffe4e6'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23be123c' font-family='sans-serif' font-size='22'%3EBloom %26 Beyond%3C/text%3E%3C/svg%3E";
+
+    const DEFAULT_DATA = {
+      adminPass: "1234",
+      brandName: "Bloom & Beyond",
+      logoImg: "",
+      heroBadge: "Fresh Floral Creations",
+      heroTitle: "Handcrafted Blooms for Every Moment",
+      heroSubtitle: "Custom bouquets, floral hampers, and wedding decor crafted with love and fresh stems delivered to your doorstep.",
+      heroImg: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80",
+      aboutHeading: "About Our Studio",
+      aboutText: "Welcome to Bloom & Beyond! We are a passionate floral studio dedicated to turning fresh flowers into unforgettable memories.\n\nEvery bouquet is handcrafted with farm-fresh blooms, aesthetic wrapping, and personal notes.",
+      aboutImg: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80",
+      statCustomers: "500+",
+      statFreshness: "100%",
+      footerTagline: "Spreading joy with handpicked flowers, custom bouquets, and luxury floral hampers.",
+      phone: "+91 98765 43210",
+      email: "hello@bloomandbeyond.in",
+      address: "Civil Lines, Kanpur, Uttar Pradesh, India",
+      instagram: "https://www.instagram.com/bloom_and_beyond_1110",
+      facebook: "https://www.facebook.com/",
+      whatsapp: "https://wa.me/919876543210",
+      youtube: "",
+      mapUrl: "https://www.google.com/maps?q=Kanpur,Uttar+Pradesh&output=embed",
+      products: [
+        { id: 1, name: "Blush Rose Bouquet", price: 1299, category: "Bouquets", img: "https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?auto=format&fit=crop&w=600&q=80" },
+        { id: 2, name: "Sunflower Sunshine", price: 899, category: "Bouquets", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=600&q=80" },
+        { id: 3, name: "Luxury Floral Box", price: 1999, category: "Hampers", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80" },
+        { id: 4, name: "Pastel Tulip Wrap", price: 1599, category: "Seasonal", img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=600&q=80" }
+      ],
+      orders: []
+    };
+
+    function getData() {
+      const saved = localStorage.getItem(KEY);
+      if (!saved) {
+        localStorage.setItem(KEY, JSON.stringify(DEFAULT_DATA));
+        return structuredClone(DEFAULT_DATA);
+      }
+      try {
+        return { ...DEFAULT_DATA, ...JSON.parse(saved) };
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let data = getData();
+    let cart = [];
+
+    function renderSocialLinks(d) {
+      const items = [
+        { name: "Instagram", url: d.instagram, cls: "bg-rose-600 hover:bg-rose-700 text-white" },
+        { name: "Facebook", url: d.facebook, cls: "bg-blue-600 hover:bg-blue-700 text-white" },
+        { name: "WhatsApp", url: d.whatsapp, cls: "bg-emerald-600 hover:bg-emerald-700 text-white" },
+        { name: "YouTube", url: d.youtube, cls: "bg-red-600 hover:bg-red-700 text-white" }
+      ].filter(x => x.url && x.url.trim());
+
+      document.getElementById('top-social-links').innerHTML = items.map(x =>
+        `<a href="${x.url}" target="_blank" rel="noopener" class="hover:text-rose-300 underline-offset-2 hover:underline">${x.name}</a>`
+      ).join('');
+
+      document.getElementById('footer-social-links').innerHTML = items.map(x =>
+        `<a href="${x.url}" target="_blank" rel="noopener" class="text-xs px-3.5 py-1.5 rounded-full font-medium transition ${x.cls}">${x.name}</a>`
+      ).join('');
+    }
+
+    function renderSite() {
+      data = getData();
+      document.title = `${data.brandName} — Floral Studio`;
+      document.getElementById('nav-brand-name').textContent = data.brandName;
+      document.getElementById('footer-brand').textContent = data.brandName;
+      document.getElementById('footer-copy').textContent = data.brandName;
+      document.getElementById('footer-tagline').textContent = data.footerTagline;
+      document.getElementById('top-phone').textContent = data.phone;
+
+      const logoEl = document.getElementById('nav-logo-img');
+      if (data.logoImg) {
+        logoEl.src = data.logoImg;
+        logoEl.classList.remove('hidden');
+      } else {
+        logoEl.classList.add('hidden');
+      }
+
+      document.getElementById('hero-badge').textContent = data.heroBadge;
+      document.getElementById('hero-title').textContent = data.heroTitle;
+      document.getElementById('hero-subtitle').textContent = data.heroSubtitle;
+      const heroImg = document.getElementById('hero-img');
+      heroImg.src = data.heroImg || FALLBACK_IMG;
+      heroImg.onerror = () => heroImg.src = FALLBACK_IMG;
+
+      document.getElementById('about-heading').textContent = data.aboutHeading;
+      document.getElementById('about-text').textContent = data.aboutText;
+      document.getElementById('stat-customers').textContent = data.statCustomers;
+      document.getElementById('stat-freshness').textContent = data.statFreshness;
+      const aboutImg = document.getElementById('about-img');
+      aboutImg.src = data.aboutImg || FALLBACK_IMG;
+      aboutImg.onerror = () => aboutImg.src = FALLBACK_IMG;
+
+      document.getElementById('footer-phone').textContent = data.phone;
+      document.getElementById('footer-email').textContent = data.email;
+      document.getElementById('footer-address').textContent = data.address;
+      document.getElementById('footer-map').src = data.mapUrl || "";
+
+      renderSocialLinks(data);
+
+      const prods = data.products || [];
+      const cardHTML = (p, idx) => `
+        <div class="bg-white rounded-2xl overflow-hidden border border-rose-100 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="relative">
+            <img src="${p.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" class="h-56 w-full object-cover">
+            <span class="absolute top-2.5 left-2.5 bg-white/90 text-stone-700 text-[11px] font-bold px-2 py-0.5 rounded-full">#${idx + 1}</span>
+          </div>
+          <div class="p-4 flex flex-col flex-grow">
+            <span class="text-[11px] uppercase tracking-wider text-rose-600 font-semibold">${p.category || 'Floral'}</span>
+            <h3 class="serif text-xl font-bold text-stone-800 mt-1">${p.name}</h3>
+            <div class="mt-auto pt-3 flex items-center justify-between">
+              <span class="font-bold text-stone-900">₹${p.price}</span>
+              <button onclick="addToCart(${p.id})" class="bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1 rounded-full text-xs font-semibold hover:bg-rose-600 hover:text-white transition">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('collections-grid').innerHTML = prods.length
+        ? prods.map((p, i) => cardHTML(p, i)).join('')
+        : `<p class="col-span-full text-center text-stone-400 py-10">No products available right now.</p>`;
+      document.getElementById('home-featured-grid').innerHTML = prods.slice(0, 3).map((p, i) => cardHTML(p, i)).join('');
+    }
+
+    function showPage(page) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('text-rose-600', b.dataset.page === page);
+        b.classList.toggle('font-semibold', b.dataset.page === page);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addToCart(id) {
+      const prod = (data.products || []).find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...prod, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total').textContent = total;
+      const el = document.getElementById('cart-items');
+      if (!cart.length) {
+        el.innerHTML = `<p class="text-sm text-stone-400 text-center py-8">Your cart is empty.</p>`;
+        return;
+      }
+      el.innerHTML = cart.map(i => `
+        <div class="flex gap-3 items-center bg-stone-50 p-2 rounded-xl">
+          <img src="${i.img || FALLBACK_IMG}" class="w-14 h-14 rounded-lg object-cover">
+          <div class="flex-grow">
+            <div class="text-sm font-semibold">${i.name}</div>
+            <div class="text-xs text-stone-500">₹${i.price} x ${i.qty}</div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="updateQty(${i.id}, -1)" class="w-6 h-6 bg-white border rounded">-</button>
+            <button onclick="updateQty(${i.id}, 1)" class="w-6 h-6 bg-white border rounded">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cart-drawer').classList.toggle('hidden', !open);
+    }
+
+    function checkoutFromCart() {
+      toggleCart(false);
+      showPage('contact');
+      if (cart.length) {
+        const lines = cart.map(i => `${i.name} (x${i.qty}) - ₹${i.price * i.qty}`).join('\n');
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        document.getElementById('cust-msg').value = `Cart Order:\n${lines}\nTotal: ₹${total}`;
+      }
+    }
+
+    document.getElementById('order-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fresh = getData();
+      fresh.orders = fresh.orders || [];
+      fresh.orders.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleString(),
+        name: document.getElementById('cust-name').value,
+        phone: document.getElementById('cust-phone').value,
+        address: document.getElementById('cust-address').value,
+        message: document.getElementById('cust-msg').value
+      });
+      localStorage.setItem(KEY, JSON.stringify(fresh));
+      this.reset();
+      cart = [];
+      updateCartUI();
+      document.getElementById('form-success').classList.remove('hidden');
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === KEY) renderSite();
+    });
+
+    showPage('home');
+    renderSite();
+    updateCartUI();
+  </script>
+</body>
+</html>
