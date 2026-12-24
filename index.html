@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom & Beyond — Floral & Gift Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FFF9F5; color: #3A2E2B; }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+    .page-section { display: none; }
+    .page-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <div class="bg-stone-900 text-stone-200 text-xs py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div id="top-social-links" class="flex items-center gap-4"></div>
+      <div id="top-phone" class="text-stone-300"></div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-[#FFF9F5]/95 backdrop-blur border-b border-rose-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <button onclick="showPage('home')" class="flex items-center gap-2.5 text-left">
+        <img id="nav-logo-img" src="" alt="Logo" class="h-10 w-10 rounded-full object-cover hidden border border-rose-200">
+        <span id="nav-brand-name" class="serif text-2xl font-bold text-rose-700 tracking-wide">Bloom & Beyond</span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <button onclick="showPage('home')" class="nav-btn hover:text-rose-600 transition" data-page="home">Home</button>
+        <button onclick="showPage('about')" class="nav-btn hover:text-rose-600 transition" data-page="about">About Us</button>
+        <button onclick="showPage('collections')" class="nav-btn hover:text-rose-600 transition" data-page="collections">All Products</button>
+        <button onclick="showPage('contact')" class="nav-btn hover:text-rose-600 transition" data-page="contact">Contact & Order</button>
+      </nav>
+
+      <button onclick="toggleCart(true)" class="bg-rose-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-rose-700 transition shadow-sm">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+    </div>
+    <div class="md:hidden flex justify-around py-2 border-t border-rose-100 text-xs font-medium bg-white">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('collections')">All Products</button>
+      <button onclick="showPage('contact')">Order</button>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <section id="page-home" class="page-section active">
+      <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <span id="hero-badge" class="inline-block bg-rose-100 text-rose-700 text-xs font-semibold px-3 py-1 rounded-full mb-4"></span>
+          <h1 id="hero-title" class="text-5xl md:text-6xl font-bold leading-tight text-stone-800 mb-4"></h1>
+          <p id="hero-subtitle" class="text-stone-600 mb-4 text-base leading-relaxed"></p>
+          <p id="hero-courier-note" class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 mb-6"></p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="showPage('collections')" class="bg-rose-600 text-white px-6 py-3 rounded-full font-medium hover:bg-rose-700 transition">Shop All Products</button>
+            <button onclick="showPage('contact')" class="border border-stone-300 bg-white px-6 py-3 rounded-full font-medium hover:bg-rose-50 transition">Custom Order</button>
+          </div>
+        </div>
+
+        <div class="relative rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-rose-50 h-[400px]">
+          <img id="slider-img" src="" alt="Slide" class="w-full h-full object-cover transition-opacity duration-500">
+          <button onclick="moveSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/85 hover:bg-white text-stone-800 w-9 h-9 rounded-full shadow font-bold">‹</button>
+          <button onclick="moveSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/85 hover:bg-white text-stone-800 w-9 h-9 rounded-full shadow font-bold">›</button>
+          <div id="slider-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+        </div>
+      </div>
+
+      <div class="bg-white py-12 border-y border-rose-100">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+            <h2 class="text-3xl font-bold">Browse Products</h2>
+            <div id="home-cat-tabs" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="home-products-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+          <div id="home-pagination" class="flex justify-center items-center gap-2 mt-8"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-about" class="page-section">
+      <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10 items-center">
+        <img id="about-img" src="" alt="About Studio" class="w-full h-[420px] object-cover rounded-3xl shadow-md bg-rose-50">
+        <div>
+          <h2 id="about-heading" class="text-4xl font-bold mb-4 text-rose-800">About Our Studio</h2>
+          <p id="about-text" class="text-stone-600 leading-relaxed whitespace-pre-line mb-6"></p>
+          <div class="grid grid-cols-2 gap-4 text-center">
+            <div class="bg-white p-4 rounded-2xl border border-rose-100">
+              <div id="stat-customers" class="serif text-3xl font-bold text-rose-600">500+</div>
+              <div class="text-xs text-stone-500">Happy Customers</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-rose-100">
+              <div id="stat-freshness" class="serif text-3xl font-bold text-rose-600">100%</div>
+              <div class="text-xs text-stone-500">Fresh Daily Blooms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-collections" class="page-section">
+      <div class="max-w-6xl mx-auto px-4 py-12">
+        <div class="text-center mb-6">
+          <h2 class="text-4xl font-bold mb-2">All Products</h2>
+          <p class="text-stone-500 text-sm">Filter by category</p>
+        </div>
+        <div id="col-cat-tabs" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+        <div id="collections-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+        <div id="col-pagination" class="flex justify-center items-center gap-2 mt-8"></div>
+      </div>
+    </section>
+
+    <section id="page-contact" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 py-12 space-y-8">
+        <div class="bg-white rounded-3xl shadow-sm border border-rose-100 p-6 md:p-10">
+          <h2 class="text-4xl font-bold mb-2 text-center">Order & Inquiry Form</h2>
+          <p id="form-courier-note" class="text-center text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2 text-xs mb-8"></p>
+
+          <form id="order-form" class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-semibold text-stone-600">Full Name *</label>
+              <input required id="cust-name" type="text" placeholder="Your name" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-rose-400">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-stone-600">Phone / WhatsApp *</label>
+              <input required id="cust-phone" type="tel" placeholder="+91 98765 43210" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-rose-400">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-stone-600">Pin Code (Courier Rate)</label>
+              <input id="cust-pincode" type="text" maxlength="10" oninput="onCustomerPincodeChange(this.value)" placeholder="e.g. 208001" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-rose-400">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-stone-600">Coupon Code</label>
+              <div class="flex gap-2 mt-1">
+                <input id="cust-coupon" type="text" placeholder="FLAT5 / FLAT20" class="flex-grow px-4 py-2.5 rounded-xl border border-stone-200 uppercase text-sm focus:outline-none focus:border-rose-400">
+                <button type="button" onclick="applyFormCoupon()" class="bg-stone-900 text-white px-4 py-2.5 rounded-xl text-xs font-semibold hover:bg-stone-800 shrink-0">Apply</button>
+              </div>
+              <div id="form-coupon-msg" class="text-xs mt-1 font-medium text-stone-500"></div>
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-xs font-semibold text-stone-600">Estimated Courier (+/-)</label>
+              <div id="form-courier-preview" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm font-semibold text-stone-800">₹99 (Not Fixed)</div>
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-xs font-semibold text-stone-600">Delivery Address</label>
+              <input id="cust-address" type="text" placeholder="House no, Street, City" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-rose-400">
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-xs font-semibold text-stone-600">Order Details / Custom Note</label>
+              <textarea id="cust-msg" rows="4" placeholder="Write your custom message or items..." class="w-full mt-1 px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-rose-400"></textarea>
+            </div>
+            <div class="md:col-span-2 text-center mt-2">
+              <button type="submit" class="bg-rose-600 text-white px-8 py-3 rounded-full font-medium hover:bg-rose-700 transition">Submit Order Inquiry</button>
+            </div>
+          </form>
+
+          <div id="order-confirmed-box" class="hidden mt-6 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-4 text-center text-sm">
+            <strong>Order Received!</strong> Ref ID: <span id="confirmed-ref" class="font-bold"></span> • Status: <strong>Payment Pending</strong>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-rose-100 p-6 md:p-8">
+          <h3 class="serif text-3xl font-bold mb-2">Track Your Order</h3>
+          <p class="text-xs text-stone-500 mb-4">Same browser/device par Order ID (e.g. INV-12345) ya phone daal kar status check karein.</p>
+          <div class="flex flex-wrap gap-2">
+            <input id="track-input" type="text" placeholder="Enter Order ID or Phone" class="flex-grow min-w-[200px] px-4 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-rose-400">
+            <button onclick="trackOrder()" class="bg-stone-900 text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-stone-800">Check Status</button>
+          </div>
+          <div id="track-result" class="mt-4 text-sm text-stone-600"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl flex flex-col">
+      <div class="p-4 border-b flex justify-between items-center">
+        <h3 class="serif text-2xl font-bold">Your Cart</h3>
+        <button onclick="toggleCart(false)" class="text-stone-500 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="cart-items" class="flex-grow overflow-y-auto p-4 space-y-3"></div>
+      <div class="p-4 border-t bg-rose-50/50 space-y-1.5">
+        <div class="flex gap-2 items-center mb-1">
+          <input id="cart-pincode" type="text" maxlength="10" oninput="onCartPincodeChange(this.value)" placeholder="Pin code (e.g. 208001)" class="flex-grow px-3 py-1.5 rounded-lg border bg-white text-xs">
+          <span id="cart-pin-label" class="text-[11px] text-stone-500">Default</span>
+        </div>
+        <div class="space-y-1 mb-1">
+          <div class="flex gap-2 items-center">
+            <input id="cart-coupon" type="text" placeholder="Coupon code" class="flex-grow px-3 py-1.5 rounded-lg border bg-white text-xs uppercase">
+            <button type="button" onclick="applyCartCoupon()" class="bg-stone-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-stone-800">Apply</button>
+          </div>
+          <div id="cart-coupon-msg" class="text-[11px] font-medium text-stone-500"></div>
+        </div>
+        <div class="flex justify-between text-sm text-stone-600"><span>Subtotal:</span><span>₹<span id="cart-subtotal">0</span></span></div>
+        <div class="flex justify-between text-sm text-emerald-700"><span>Discount:</span><span>-₹<span id="cart-discount">0</span></span></div>
+        <div class="flex justify-between text-sm text-stone-600"><span>Courier (+/-, Not Fixed):</span><span>₹<span id="cart-courier">0</span></span></div>
+        <div class="flex justify-between font-bold text-lg border-t pt-2 mb-2"><span>Total:</span><span>₹<span id="cart-total">0</span></span></div>
+        <button onclick="checkoutFromCart()" class="w-full bg-rose-600 text-white py-2.5 rounded-full font-medium hover:bg-rose-700">Proceed to Order Form</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-stone-900 text-stone-300 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 id="footer-brand" class="serif text-3xl font-bold text-white mb-2"></h3>
+        <p id="footer-tagline" class="text-sm text-stone-400 mb-4"></p>
+        <p class="text-sm mb-1"><strong>Phone:</strong> <span id="footer-phone"></span></p>
+        <p class="text-sm mb-1"><strong>Email:</strong> <span id="footer-email"></span></p>
+        <p class="text-sm mb-4"><strong>Address:</strong> <span id="footer-address"></span></p>
+        <div id="footer-social-links" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-stone-400">
+          <li><button onclick="showPage('home')" class="hover:text-white">Home</button></li>
+          <li><button onclick="showPage('about')" class="hover:text-white">About Us</button></li>
+          <li><button onclick="showPage('collections')" class="hover:text-white">All Products</button></li>
+          <li><button onclick="showPage('contact')" class="hover:text-white">Contact & Order</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Our Location</h4>
+        <div class="rounded-2xl overflow-hidden border border-stone-700 h-48 bg-stone-800">
+          <iframe id="footer-map" src="" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-stone-800 text-center py-4 text-xs text-stone-500">
+      © 2026 <span id="footer-copy"></span>. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script>
+    let data = loadStoreData();
+    let cart = [];
+    let activePincode = "";
+    let appliedCoupon = null;
+    let slideIndex = 0;
+    let slideTimer = null;
+    let activeCategory = 'All';
+    let currentPage = 1;
+    const PER_PAGE = 4;
+
+    function startSlider() {
+      const slides = (data.heroSlides || []).filter(Boolean);
+      if (!slides.length) slides.push(FALLBACK_IMG);
+      const imgEl = document.getElementById('slider-img');
+      const dotsEl = document.getElementById('slider-dots');
+      function draw() {
+        slideIndex = (slideIndex + slides.length) % slides.length;
+        imgEl.src = slides[slideIndex];
+        imgEl.onerror = () => imgEl.src = FALLBACK_IMG;
+        dotsEl.innerHTML = slides.map((_, i) => `<button onclick="goSlide(${i})" class="h-2.5 rounded-full transition-all ${i === slideIndex ? 'w-7 bg-rose-600' : 'w-2.5 bg-white/80'}"></button>`).join('');
+      }
+      draw();
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => { slideIndex++; draw(); }, 3500);
+    }
+
+    function moveSlide(d) { slideIndex += d; startSlider(); }
+    function goSlide(i) { slideIndex = i; startSlider(); }
+
+    function renderSocialLinks(d) {
+      const items = [
+        { name: "Instagram", url: d.instagram, cls: "bg-rose-600 hover:bg-rose-700 text-white" },
+        { name: "Facebook", url: d.facebook, cls: "bg-blue-600 hover:bg-blue-700 text-white" },
+        { name: "WhatsApp", url: d.whatsapp, cls: "bg-emerald-600 hover:bg-emerald-700 text-white" },
+        { name: "YouTube", url: d.youtube, cls: "bg-red-600 hover:bg-red-700 text-white" }
+      ].filter(x => x.url && x.url.trim());
+      document.getElementById('top-social-links').innerHTML = items.map(x => `<a href="${x.url}" target="_blank" class="hover:text-rose-300">${x.name}</a>`).join('');
+      document.getElementById('footer-social-links').innerHTML = items.map(x => `<a href="${x.url}" target="_blank" class="text-xs px-3.5 py-1.5 rounded-full font-medium ${x.cls}">${x.name}</a>`).join('');
+    }
+
+    function getCategories() {
+      const set = new Set(['All', ...(data.categories || [])]);
+      (data.products || []).forEach(p => { if (p.category) set.add(p.category.trim()); });
+      return Array.from(set);
+    }
+
+    function setCategory(cat) { activeCategory = cat; currentPage = 1; renderProductSections(); }
+    function setProdPage(pg) { currentPage = pg; renderProductSections(); }
+
+    function renderProductSections() {
+      const cats = getCategories();
+      const tabHTML = cats.map(c => `<button onclick="setCategory('${c.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition ${activeCategory === c ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-stone-700 border-stone-200 hover:border-rose-300'}">${c}</button>`).join('');
+      document.getElementById('home-cat-tabs').innerHTML = tabHTML;
+      document.getElementById('col-cat-tabs').innerHTML = tabHTML;
+
+      const filtered = (data.products || []).filter(p => activeCategory === 'All' || (p.category || '').trim() === activeCategory);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * PER_PAGE;
+      const paged = filtered.slice(start, start + PER_PAGE);
+
+      const cards = paged.length ? paged.map((p, i) => {
+        const isStock5 = p.stockMode === 'stock5';
+        const stock = Number(p.stock ?? 0);
+        const out = isStock5 && stock <= 0;
+        const badge = isStock5 ? (out ? 'Out of stock' : `Stock 5 (${stock})`) : 'Limited';
+        return `
+          <div class="bg-white rounded-2xl overflow-hidden border border-rose-100 shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="relative">
+              <img src="${p.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" class="h-52 w-full object-cover">
+              <span class="absolute top-2.5 left-2.5 bg-white/90 text-stone-700 text-[11px] font-bold px-2 py-0.5 rounded-full">#${start + i + 1}</span>
+            </div>
+            <div class="p-4 flex flex-col flex-grow">
+              <div class="flex justify-between items-center gap-2">
+                <span class="text-[11px] uppercase tracking-wider text-rose-600 font-semibold">${p.category || 'Item'}</span>
+                <span class="text-[11px] ${out ? 'text-red-600 font-semibold' : 'text-stone-400'}">${badge}</span>
+              </div>
+              <h3 class="serif text-xl font-bold text-stone-800 mt-1">${p.name}</h3>
+              ${p.about ? `<p class="text-xs text-stone-500 mt-1 line-clamp-2">${p.about}</p>` : ''}
+              <div class="mt-auto pt-3 flex items-center justify-between">
+                <span class="font-bold text-stone-900">₹${p.price}</span>
+                <button ${out ? 'disabled' : ''} onclick="addToCart(${p.id})" class="bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1 rounded-full text-xs font-semibold hover:bg-rose-600 hover:text-white transition disabled:opacity-40">${out ? 'Sold Out' : 'Add to Cart'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') : `<p class="col-span-full text-center text-stone-400 py-8">No products in this category.</p>`;
+
+      document.getElementById('home-products-grid').innerHTML = cards;
+      document.getElementById('collections-grid').innerHTML = cards;
+
+      let pagHTML = `<button ${currentPage === 1 ? 'disabled' : ''} onclick="setProdPage(${currentPage - 1})" class="px-3 py-1.5 rounded-lg border text-xs bg-white disabled:opacity-40">← Prev</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        pagHTML += `<button onclick="setProdPage(${i})" class="w-8 h-8 rounded-lg text-xs font-bold border ${i === currentPage ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-stone-700 hover:bg-rose-50'}">${i}</button>`;
+      }
+      pagHTML += `<button ${currentPage === totalPages ? 'disabled' : ''} onclick="setProdPage(${currentPage + 1})" class="px-3 py-1.5 rounded-lg border text-xs bg-white disabled:opacity-40">Next →</button>`;
+      document.getElementById('home-pagination').innerHTML = pagHTML;
+      document.getElementById('col-pagination').innerHTML = pagHTML;
+    }
+
+    function updateCourierAndCouponPreviews() {
+      const info = resolveCourierByPincode(data, activePincode);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const courier = cart.length ? info.charge : 0;
+
+      let discount = 0;
+      if (appliedCoupon && appliedCoupon.valid && cart.length) {
+        const recalc = calculateCouponDiscount(data, appliedCoupon.code, subtotal);
+        discount = recalc.valid ? recalc.discount : 0;
+      }
+
+      document.getElementById('cart-discount').textContent = discount;
+      document.getElementById('cart-courier').textContent = courier;
+      document.getElementById('cart-total').textContent = Math.max(0, subtotal - discount + courier);
+      document.getElementById('cart-pin-label').textContent = info.matched ? info.area : 'Default';
+      document.getElementById('form-courier-preview').textContent = `₹${info.charge} (${info.area} • +/- Not Fixed)`;
+    }
+
+    function applyCouponFromCode(rawCode, source) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const formMsg = document.getElementById('form-coupon-msg');
+      const cartMsg = document.getElementById('cart-coupon-msg');
+
+      if (!code) {
+        appliedCoupon = null;
+        formMsg.className = 'text-xs mt-1 font-medium text-red-600';
+        formMsg.textContent = 'Pehle coupon code enter karein.';
+        cartMsg.className = 'text-[11px] font-medium text-red-600';
+        cartMsg.textContent = 'Pehle coupon code enter karein.';
+        updateCourierAndCouponPreviews();
+        return;
+      }
+
+      const res = calculateCouponDiscount(data, code, subtotal || 1);
+      if (!res.valid) {
+        appliedCoupon = null;
+        const errText = res.label || `Invalid coupon "${code}".`;
+        formMsg.className = 'text-xs mt-1 font-medium text-red-600';
+        formMsg.textContent = errText;
+        cartMsg.className = 'text-[11px] font-medium text-red-600';
+        cartMsg.textContent = errText;
+        updateCourierAndCouponPreviews();
+        return;
+      }
+
+      appliedCoupon = res;
+      const okText = subtotal > 0
+        ? `Applied ${res.code} (${res.label}, -₹${res.discount})`
+        : `Applied ${res.code} (${res.label})`;
+      formMsg.className = 'text-xs mt-1 font-semibold text-emerald-700';
+      formMsg.textContent = okText;
+      cartMsg.className = 'text-[11px] font-semibold text-emerald-700';
+      cartMsg.textContent = okText;
+
+      if (source === 'form') document.getElementById('cart-coupon').value = code;
+      if (source === 'cart') document.getElementById('cust-coupon').value = code;
+      updateCourierAndCouponPreviews();
+    }
+
+    function applyFormCoupon() { applyCouponFromCode(document.getElementById('cust-coupon').value, 'form'); }
+    function applyCartCoupon() { applyCouponFromCode(document.getElementById('cart-coupon').value, 'cart'); }
+
+    function onCartPincodeChange(val) {
+      activePincode = val.trim();
+      const formPin = document.getElementById('cust-pincode');
+      if (formPin && formPin.value !== activePincode) formPin.value = activePincode;
+      updateCourierAndCouponPreviews();
+    }
+
+    function onCustomerPincodeChange(val) {
+      activePincode = val.trim();
+      const cartPin = document.getElementById('cart-pincode');
+      if (cartPin && cartPin.value !== activePincode) cartPin.value = activePincode;
+      updateCourierAndCouponPreviews();
+    }
+
+    function renderSite() {
+      data = loadStoreData();
+      document.title = (data.siteTitle && data.siteTitle.trim()) || `${data.brandName} — Floral & Gift Studio`;
+      document.getElementById('nav-brand-name').textContent = data.brandName;
+      document.getElementById('footer-brand').textContent = data.brandName;
+      document.getElementById('footer-copy').textContent = data.brandName;
+      document.getElementById('footer-tagline').textContent = data.footerTagline;
+      document.getElementById('top-phone').textContent = data.phone;
+
+      const logoEl = document.getElementById('nav-logo-img');
+      if (data.logoImg) { logoEl.src = data.logoImg; logoEl.classList.remove('hidden'); }
+      else logoEl.classList.add('hidden');
+
+      document.getElementById('hero-badge').textContent = data.heroBadge;
+      document.getElementById('hero-title').textContent = data.heroTitle;
+      document.getElementById('hero-subtitle').textContent = data.heroSubtitle;
+      document.getElementById('hero-courier-note').textContent = data.courierNote;
+      document.getElementById('form-courier-note').textContent = data.courierNote;
+      document.getElementById('about-heading').textContent = data.aboutHeading;
+      document.getElementById('about-text').textContent = data.aboutText;
+      document.getElementById('stat-customers').textContent = data.statCustomers;
+      document.getElementById('stat-freshness').textContent = data.statFreshness;
+      document.getElementById('about-img').src = data.aboutImg || FALLBACK_IMG;
+      document.getElementById('footer-phone').textContent = data.phone;
+      document.getElementById('footer-email').textContent = data.email;
+      document.getElementById('footer-address').textContent = data.address;
+      document.getElementById('footer-map').src = data.mapUrl || "";
+
+      renderSocialLinks(data);
+      startSlider();
+      renderProductSections();
+      updateCartUI();
+    }
+
+    function showPage(page) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('text-rose-600', b.dataset.page === page);
+        b.classList.toggle('font-semibold', b.dataset.page === page);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addToCart(id) {
+      const prod = (data.products || []).find(p => p.id === id);
+      if (!prod) return;
+      const isStock5 = prod.stockMode === 'stock5';
+      if (isStock5 && Number(prod.stock ?? 0) <= 0) return;
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        if (isStock5 && existing.qty >= Number(prod.stock)) return alert("Max stock reached.");
+        existing.qty++;
+      } else cart.push({ id: prod.id, name: prod.name, price: prod.price, category: prod.category, img: prod.img, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      const prod = (data.products || []).find(p => p.id === id);
+      if (!item) return;
+      const next = item.qty + delta;
+      if (delta > 0 && prod && prod.stockMode === 'stock5' && next > Number(prod.stock ?? 0)) return alert("Max stock reached.");
+      item.qty = next;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-subtotal').textContent = subtotal;
+      const el = document.getElementById('cart-items');
+      if (!cart.length) {
+        el.innerHTML = `<p class="text-sm text-stone-400 text-center py-8">Your cart is empty.</p>`;
+        updateCourierAndCouponPreviews();
+        return;
+      }
+      el.innerHTML = cart.map(i => `
+        <div class="flex gap-3 items-center bg-stone-50 p-2 rounded-xl">
+          <img src="${i.img || FALLBACK_IMG}" class="w-14 h-14 rounded-lg object-cover">
+          <div class="flex-grow">
+            <div class="text-sm font-semibold">${i.name}</div>
+            <div class="text-xs text-stone-500">₹${i.price} x ${i.qty}</div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="updateQty(${i.id}, -1)" class="w-6 h-6 bg-white border rounded">-</button>
+            <button onclick="updateQty(${i.id}, 1)" class="w-6 h-6 bg-white border rounded">+</button>
+          </div>
+        </div>
+      `).join('');
+      updateCourierAndCouponPreviews();
+    }
+
+    function toggleCart(open) { document.getElementById('cart-drawer').classList.toggle('hidden', !open); }
+
+    function checkoutFromCart() {
+      toggleCart(false);
+      showPage('contact');
+      const info = resolveCourierByPincode(data, activePincode);
+      if (cart.length) {
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const couponInfo = appliedCoupon && appliedCoupon.valid
+          ? calculateCouponDiscount(data, appliedCoupon.code, subtotal)
+          : { valid: false, discount: 0, code: "" };
+        const courier = info.charge;
+        const lines = cart.map(i => `${i.name} (${i.category || 'Item'}) x${i.qty} - ₹${i.price * i.qty}`).join('\n');
+        const discLine = couponInfo.valid ? `Coupon (${couponInfo.code}): -₹${couponInfo.discount}\n` : '';
+        document.getElementById('cust-msg').value = `${lines}\n\nSubtotal: ₹${subtotal}\n${discLine}Courier (${info.area}, +/- Not Fixed): ₹${courier}\nGrand Total: ₹${Math.max(0, subtotal - couponInfo.discount + courier)}`;
+      }
+    }
+
+    document.getElementById('order-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const pincode = (document.getElementById('cust-pincode').value || activePincode || '').trim();
+      const info = resolveCourierByPincode(data, pincode);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const couponInfo = appliedCoupon && appliedCoupon.valid
+        ? calculateCouponDiscount(data, appliedCoupon.code, subtotal)
+        : { valid: false, discount: 0, code: "" };
+      const discount = couponInfo.valid ? couponInfo.discount : 0;
+      const courier = info.charge;
+      const refId = 'INV-' + String(Date.now()).slice(-5);
+      const itemsSnapshot = cart.map(i => ({ name: i.name, category: i.category || 'Item', qty: i.qty, price: i.price }));
+
+      const fresh = loadStoreData();
+      fresh.orders.unshift({
+        id: refId,
+        date: new Date().toLocaleString(),
+        createdAt: Date.now(),
+        status: 'Payment Pending',
+        name: document.getElementById('cust-name').value,
+        phone: document.getElementById('cust-phone').value,
+        pincode,
+        courierArea: info.area,
+        courierAdjustment: 0,
+        couponCode: couponInfo.valid ? couponInfo.code : "",
+        discount,
+        address: document.getElementById('cust-address').value,
+        message: document.getElementById('cust-msg').value,
+        items: itemsSnapshot,
+        subtotal,
+        courier,
+        total: Math.max(0, subtotal - discount + courier)
+      });
+      saveStoreData(fresh);
+      document.getElementById('confirmed-ref').textContent = '#' + refId;
+      document.getElementById('order-confirmed-box').classList.remove('hidden');
+      this.reset();
+      activePincode = "";
+      appliedCoupon = null;
+      document.getElementById('form-coupon-msg').textContent = '';
+      document.getElementById('cart-coupon-msg').textContent = '';
+      cart = [];
+      renderSite();
+    });
+
+    function trackOrder() {
+      const q = document.getElementById('track-input').value.trim().toLowerCase();
+      const fresh = loadStoreData();
+      const found = (fresh.orders || []).find(o => String(o.id).toLowerCase().includes(q) || String(o.phone).toLowerCase().includes(q));
+      const el = document.getElementById('track-result');
+      if (!q) { el.innerHTML = `<span class="text-stone-400">Order ID ya phone number enter karein.</span>`; return; }
+      if (!found) { el.innerHTML = `<span class="text-red-600">Is device par order nahi mila. WhatsApp par bhi status pooch sakte hain.</span>`; return; }
+      const st = found.status || 'Payment Pending';
+      const cls = st === 'Confirmed' ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : (st === 'Cancelled' ? 'text-red-700 bg-red-50 border-red-200' : 'text-amber-700 bg-amber-50 border-amber-200');
+      el.innerHTML = `<div class="p-3 rounded-xl border ${cls}"><strong>#${found.id}</strong> • Status: <strong>${st}</strong> • Total: ₹${Number(found.total ?? 0)}</div>`;
+    }
+
+    window.addEventListener('storage', (e) => { if (e.key === STORE_KEY) renderSite(); });
+    showPage('home');
+    renderSite();
+  </script>
+</body>
+</html>
